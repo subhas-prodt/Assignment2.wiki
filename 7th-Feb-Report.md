@@ -96,3 +96,18 @@ fi
    - name: create a sudo user
      user: name=mysudo group=sudo state=present
 ```
+### Postgresql-10 installation
+**Add PostgresSQL Repository to Ubuntu**
+Run the commands below to add the repository key and the repository
+```
+$ wget --quiet -O - https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo apt-key add -
+$ sudo sh -c 'echo "deb http://apt.postgresql.org/pub/repos/apt/ $(lsb_release -sc)-pgdg main" > /etc/apt/sources.list.d/PostgreSQL.list'
+```
+**Update and Install PostgreSQL**
+```
+$ sudo apt update
+$ sudo apt-get install postgresql-10
+```
+**Accessing PostgreSQL**
+`sudo su -l postgres`
+Then use psql command
