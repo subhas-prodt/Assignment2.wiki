@@ -111,3 +111,15 @@ $ sudo apt-get install postgresql-10
 **Accessing PostgreSQL**
 `sudo su -l postgres`
 Then use psql command
+
+### Postgresql backup script
+Add the entry to crontab: `01 01 * * * sh backup.sh`
+```
+#!/bin/bash
+
+name=`date +"%s - %A %d %B %Y @ %H:%M"`
+
+pg_dump postgres > "/var/lib/postgresql/backup/$name-postgres.bak"
+
+find /var/lib/postgresql/backup/ -type f -name '*.sql' -mtime +7 -exec rm {} \;
+```
